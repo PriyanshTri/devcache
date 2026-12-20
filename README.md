@@ -22,11 +22,16 @@ and the data layer serves in-memory seed items. It is read-only and meant
 for local evaluation and screenshots. **Never enable it on a deployed
 instance.**
 
+Works on Windows (cmd/PowerShell), macOS and Linux — the script uses
+`cross-env` for environment variables. If you already cloned earlier,
+`git pull` first, then run `npm install` once to pick up new dependencies
+before `npm run demo`.
+
 ```bash
 git clone https://github.com/PriyanshTri/devcache.git
 cd devcache
 npm install
-npm run demo        # prisma generate (dummy local DATABASE_URL) + NEXT_PUBLIC_DEMO_MODE=true next dev
+npm run demo        # prisma generate (dummy local DATABASE_URL) + demo-mode dev server
 ```
 
 The `demo` script first runs `prisma generate` with a dummy local
