@@ -19,36 +19,36 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-xl transition-all duration-300 ${
         scrolled
-          ? "bg-[#0a0a0f]/92 border-b border-white/10"
-          : "bg-[#0a0a0f]/60 border-b border-transparent"
+          ? "bg-[#0c0a09]/92 border-b border-white/10"
+          : "bg-[#0c0a09]/60 border-b border-transparent"
       }`}
     >
       <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 font-bold text-lg text-[#e4e4ef]">
-          <FolderOpen className="size-7" />
-          DevCache
+        <Link href="/" className="flex items-center gap-2.5 font-bold text-lg text-[#f5f0e8]">
+          <FolderOpen className="size-7 text-amber-400" />
+          <span className="font-mono">devcache<span className="text-amber-400">_</span></span>
         </Link>
 
         <div className="hidden md:flex gap-8">
-          <a href="/#features" className="text-sm font-medium text-[#8888a4] hover:text-[#e4e4ef] transition-colors">
+          <a href="/#features" className="text-sm font-medium text-[#a8a29e] hover:text-[#f5f0e8] transition-colors">
             Features
           </a>
-          <a href="/#pricing" className="text-sm font-medium text-[#8888a4] hover:text-[#e4e4ef] transition-colors">
+          <a href="/#pricing" className="text-sm font-medium text-[#a8a29e] hover:text-[#f5f0e8] transition-colors">
             Pricing
           </a>
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <Button variant="outline" asChild className="border-[#1e1e2e] text-[#8888a4] hover:text-[#e4e4ef] hover:border-[#8888a4] bg-transparent">
+          <Button variant="outline" asChild className="border-[#292524] text-[#a8a29e] hover:text-[#f5f0e8] hover:border-[#a8a29e] bg-transparent">
             <Link href="/sign-in">Sign In</Link>
           </Button>
-          <Button asChild className="bg-gradient-to-r from-blue-700 via-blue-600 to-blue-400 text-white border-0 hover:opacity-90">
+          <Button asChild className="bg-amber-500 text-black font-semibold border-0 hover:bg-amber-400 hover:opacity-90">
             <Link href="/register">Get Started</Link>
           </Button>
         </div>
 
         <button
-          className="md:hidden text-[#e4e4ef] p-1"
+          className="md:hidden text-[#f5f0e8] p-1"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -57,25 +57,25 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden flex flex-col gap-2 px-6 pb-6 border-t border-[#1e1e2e]">
+        <div className="md:hidden flex flex-col gap-2 px-6 pb-6 border-t border-[#292524]">
           <a
             href="/#features"
-            className="text-[#8888a4] text-sm py-2"
+            className="text-[#a8a29e] text-sm py-2"
             onClick={() => setMobileOpen(false)}
           >
             Features
           </a>
           <a
             href="/#pricing"
-            className="text-[#8888a4] text-sm py-2"
+            className="text-[#a8a29e] text-sm py-2"
             onClick={() => setMobileOpen(false)}
           >
             Pricing
           </a>
-          <Button variant="outline" asChild className="border-[#1e1e2e] text-[#8888a4] hover:text-[#e4e4ef] bg-transparent mt-1 justify-center">
+          <Button variant="outline" asChild className="border-[#292524] text-[#a8a29e] hover:text-[#f5f0e8] bg-transparent mt-1 justify-center">
             <Link href="/sign-in" onClick={() => setMobileOpen(false)}>Sign In</Link>
           </Button>
-          <Button asChild className="bg-gradient-to-r from-blue-700 via-blue-600 to-blue-400 text-white border-0 justify-center">
+          <Button asChild className="bg-amber-500 text-black font-semibold border-0 hover:bg-amber-400 justify-center">
             <Link href="/register" onClick={() => setMobileOpen(false)}>Get Started</Link>
           </Button>
         </div>

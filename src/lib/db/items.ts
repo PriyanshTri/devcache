@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { isDemoMode, demoItems, demoStats, demoItemTypesWithCounts } from '@/lib/demo';
 import { getSystemItemTypes } from './system-items';
 
 // Maximum allowed limit for queries to prevent abuse
@@ -151,6 +152,7 @@ export interface DashboardStats {
  * Get dashboard stats for a user
  */
 export async function getDashboardStats(userId: string): Promise<DashboardStats> {
+  if (isDemoMode()) return demoStats;
   const [totalItems, totalCollections, favoriteItems, favoriteCollections] =
     await Promise.all([
       prisma.item.count({ where: { userId } }),
@@ -176,6 +178,7 @@ const ITEM_TYPE_ORDER = ['snippet', 'prompt', 'command', 'note', 'file', 'image'
 export async function getItemTypesWithCounts(
   userId: string
 ): Promise<ItemTypeWithCount[]> {
+  if (isDemoMode()) return demoItemTypesWithCounts;
   const itemTypes = await getSystemItemTypes();
 
   const counts = await prisma.item.groupBy({
@@ -205,6 +208,7 @@ export async function getItemTypesWithCounts(
  * Get pinned items for a user
  */
 export async function getPinnedItems(userId: string): Promise<ItemWithType[]> {
+  if (isDemoMode()) return demoItems.filter((i) => i.isPinned);
   const items = await prisma.item.findMany({
     where: {
       userId,
@@ -227,6 +231,7 @@ export async function getRecentItems(
   userId: string,
   limit: number = 10
 ): Promise<ItemWithType[]> {
+  if (isDemoMode()) return demoItems.filter((i) => !i.isPinned).slice(0, limit);
   const safeLimit = validateLimit(limit, 10);
 
   const items = await prisma.item.findMany({
@@ -267,6 +272,15 @@ export async function getItemsByType(
   page: number = 1,
   limit: number = 21
 ): Promise<PaginatedItems> {
+  if (isDemoMode()) {
+    const filtered = demoItems.filter((i) => i.itemType.name === typeName);
+    return {
+      items: filtered.slice((page - 1) * limit, page * limit),
+      totalCount: filtered.length,
+      totalPages: Math.max(1, Math.ceil(filtered.length / limit)),
+      currentPage: page,
+    };
+  }
   const skip = (page - 1) * limit;
 
   const [items, totalCount] = await Promise.all([
@@ -572,6 +586,7 @@ export async function getSearchableItems(
  * Get all favorite items for a user (sorted by updatedAt desc)
  */
 export async function getFavoriteItems(userId: string): Promise<ItemWithType[]> {
+  if (isDemoMode()) return demoItems.filter((i) => i.isFavorite);
   const items = await prisma.item.findMany({
     where: {
       userId,

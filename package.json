@@ -16,7 +16,8 @@
     "db:test": "npx tsx scripts/test-db.ts",
     "db:cleanup": "npx tsx scripts/cleanup-users.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "demo": "DATABASE_URL=postgresql://localhost:5432/devcache_demo prisma generate && NEXT_PUBLIC_DEMO_MODE=true next dev"
   },
   "prisma": {
     "seed": "npx tsx prisma/seed.ts"

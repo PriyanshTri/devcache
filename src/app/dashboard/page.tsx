@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation';
 import { auth } from '@/auth';
-import { prisma } from '@/lib/prisma';
 import DashboardLayout from '@/components/layout/dashboard-layout';
 import StatsCards from '@/components/dashboard/stats-cards';
 import CollectionsSection from '@/components/dashboard/collections-section';
@@ -8,7 +7,7 @@ import PinnedItems from '@/components/dashboard/pinned-items';
 import RecentItems from '@/components/dashboard/recent-items';
 import { getRecentCollections, getSidebarCollections } from '@/lib/db/collections';
 import { getPinnedItems, getRecentItems, getDashboardStats, getItemTypesWithCounts } from '@/lib/db/items';
-import { getEditorPreferences } from '@/lib/db/users';
+import { getEditorPreferences, getUserById } from '@/lib/db/users';
 import { DASHBOARD_COLLECTIONS_LIMIT, DASHBOARD_RECENT_ITEMS_LIMIT } from '@/lib/constants/pagination';
 
 export default async function DashboardPage() {
@@ -18,10 +17,7 @@ export default async function DashboardPage() {
     redirect('/sign-in');
   }
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { id: true, name: true, email: true, image: true },
-  });
+  const user = await getUserById(session.user.id);
 
   const [collections, pinnedItems, recentItems, stats, itemTypes, sidebarCollections, editorPreferences] = user
     ? await Promise.all([
@@ -47,7 +43,7 @@ export default async function DashboardPage() {
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
-          <p className="text-muted-foreground">Your developer knowledge hub</p>
+          <p className="font-mono text-sm text-muted-foreground">{"// snippets · prompts · commands · notes · links"}</p>
         </div>
 
         {/* Stats Cards */}

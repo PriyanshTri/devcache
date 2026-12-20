@@ -1,187 +1,138 @@
-<p align="center">
-  <img src="https://img.icons8.com/fluency/96/code-folder.png" alt="DevCache" width="80" />
-</p>
+# devcache_
 
-<h1 align="center">DevCache</h1>
+**Your best code, cached.**
 
-<p align="center">
-  A unified hub for developer knowledge & resources
-</p>
+DevCache is a personal cache for the things developers keep losing: code
+snippets, AI prompts, terminal commands, notes and links. Save each one once,
+tag it, drop it into a collection, and pull it back in seconds with the
+Cmd+K command palette — instead of digging through chat history, bash
+history, browser bookmarks and old repos.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-19-blue?logo=react" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-5-blue?logo=typescript" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma" alt="Prisma" />
-  <img src="https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss" alt="Tailwind" />
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="License" />
-</p>
+Built by [Priyansh Tripathi](https://priyanshtripathi.tech)
+([@PriyanshTri](https://github.com/PriyanshTri)).
 
----
+> Screenshots: none yet — the previous README screenshot showed a different
+> app and has been removed. Run the demo below and capture the real thing.
 
-Developers keep their essentials scattered across VS Code snippets, browser bookmarks, chat histories, bash history, and random folders. DevCache brings everything into **one fast, searchable, AI-enhanced hub**.
+## Try it locally (demo mode, no secrets)
 
-<p align="center">
-  <img src="screen.png" alt="DevCache Dashboard" width="800" />
-</p>
-
-## Features
-
-**Core**
-- Save code snippets, AI prompts, terminal commands, notes, and links
-- Upload files and images (Pro)
-- Organize items into collections with many-to-many relationships
-- Pin, favorite, and tag items for quick access
-- Monaco code editor with syntax highlighting for 30+ languages
-- Markdown editor with GitHub Flavored Markdown preview
-- Global search / command palette (Cmd+K)
-- Dark mode by default, light mode optional
-
-**AI-Powered (Pro)**
-- Auto-tag suggestions
-- Description generator
-- Code explanation
-- Prompt optimizer
-
-**Other**
-- Email/password and GitHub OAuth authentication
-- Email verification and password reset flows
-- Rate limiting on auth endpoints
-- Stripe subscriptions (Free / Pro tiers)
-- File uploads via Cloudflare R2
-- Import/export data (JSON free, ZIP with files for Pro)
-- Pagination, sorting, and filtering
-- Responsive design (desktop, tablet, mobile)
-
-## Tech Stack
-
-| Category       | Technology                     |
-| -------------- | ------------------------------ |
-| Framework      | Next.js 16 / React 19         |
-| Language       | TypeScript 5                   |
-| Database       | Neon PostgreSQL                |
-| ORM            | Prisma 7                       |
-| Auth           | NextAuth v5 (JWT)              |
-| Styling        | Tailwind CSS v4 + shadcn/ui   |
-| AI             | OpenAI                         |
-| Payments       | Stripe                         |
-| File Storage   | Cloudflare R2                  |
-| Rate Limiting  | Upstash Redis                  |
-| Email          | Resend                         |
-| Testing        | Vitest                         |
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm
-- A [Neon](https://neon.tech) PostgreSQL database
-
-### Installation
+Demo mode renders the landing page and dashboard with seed data. No
+database, no OAuth, no API keys — auth is bypassed with a fixed demo user
+and the data layer serves in-memory seed items. It is read-only and meant
+for local evaluation and screenshots. **Never enable it on a deployed
+instance.**
 
 ```bash
-git clone https://github.com/bradtraversy/devcache.git
+git clone https://github.com/PriyanshTri/devcache.git
 cd devcache
 npm install
+npm run demo        # prisma generate (dummy local DATABASE_URL) + NEXT_PUBLIC_DEMO_MODE=true next dev
 ```
 
-### Environment Variables
+The `demo` script first runs `prisma generate` with a dummy local
+`DATABASE_URL` (the generated client is gitignored; generate never connects
+to a database, it only needs the variable present and network access once
+to fetch Prisma's engine). Then open [http://localhost:3000](http://localhost:3000) and use
+“Open the demo dashboard” (or go straight to `/dashboard`).
+Items by type (`/items/snippets`, `/items/prompts`, …), `/collections`
+and `/favorites` also render seed data in demo mode. Creating/editing
+items, profile, settings and billing still need the full setup below.
 
-Copy the example env file and fill in your values:
+## What it does
+
+- **Seven item types** — snippets, prompts, commands, notes, files, images
+  and links, each with its own editor/viewer
+- **Monaco editor** for snippets (syntax highlighting, editor preferences)
+  and a Markdown editor with GitHub-flavoured preview for notes/prompts
+- **Collections** — group related items many-to-many, pin and favourite
+  items and collections, tag everything
+- **Cmd+K search** across titles, content and tags
+- **Import/export** — JSON export on Free, ZIP with files on Pro
+- **Auth** — email/password (with verification + password reset) and
+  GitHub OAuth via NextAuth v5, rate-limited auth endpoints
+- **Pro tier (Stripe)** — file/image uploads via Cloudflare R2 and AI
+  helpers (auto-tags, description generator, code explanation, prompt
+  optimizer) via OpenAI
+
+## Tech stack
+
+| Category     | Technology                    |
+| ------------ | ----------------------------- |
+| Framework    | Next.js 16 / React 19         |
+| Language     | TypeScript 5                  |
+| Database     | PostgreSQL (Neon) + Prisma 7  |
+| Auth         | NextAuth v5 (JWT)             |
+| Styling      | Tailwind CSS v4 + shadcn/ui   |
+| AI           | OpenAI (Pro)                  |
+| Payments     | Stripe                        |
+| File storage | Cloudflare R2                 |
+| Rate limiting| Upstash Redis                 |
+| Email        | Resend                        |
+| Testing      | Vitest                        |
+
+## Full setup (real database + accounts)
+
+Prerequisites: Node.js 18+, npm, a PostgreSQL database (e.g. Neon).
 
 ```bash
-cp .env.example .env
+git clone https://github.com/PriyanshTri/devcache.git
+cd devcache
+npm install
+cp .env.example .env   # fill in your own values — see table below
+npx prisma migrate dev
+npm run db:seed        # system item types
+npm run dev
 ```
 
 | Variable | Description |
 | -------- | ----------- |
-| `NEXT_PUBLIC_APP_URL` | App URL (default: `http://localhost:3000`) |
-| `DATABASE_URL` | Neon PostgreSQL connection string |
-| `AUTH_SECRET` | NextAuth secret (generate with `npx auth secret`) |
-| `AUTH_GITHUB_ID` | GitHub OAuth app ID |
-| `AUTH_GITHUB_SECRET` | GitHub OAuth app secret |
-| `RESEND_API_KEY` | Resend API key for emails |
-| `SKIP_EMAIL_VERIFICATION` | Set to `true` to skip email verification in dev |
-| `UPSTASH_REDIS_REST_URL` | Upstash Redis URL for rate limiting |
-| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis token |
-| `R2_ACCOUNT_ID` | Cloudflare R2 account ID |
-| `R2_ACCESS_KEY_ID` | R2 access key |
-| `R2_SECRET_ACCESS_KEY` | R2 secret key |
-| `R2_BUCKET_NAME` | R2 bucket name |
-| `R2_PUBLIC_URL` | R2 public URL |
-| `OPENAI_API_KEY` | OpenAI API key for AI features |
-| `STRIPE_SECRET_KEY` | Stripe secret key |
-| `STRIPE_PUBLISHABLE_KEY` | Stripe publishable key |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
-| `STRIPE_PRICE_ID_MONTHLY` | Stripe monthly price ID |
-| `STRIPE_PRICE_ID_YEARLY` | Stripe yearly price ID |
-
-### Database Setup
-
-```bash
-# Run migrations
-npx prisma migrate dev
-
-# Seed system item types (snippet, prompt, command, note, file, image, link)
-npm run db:seed
-```
-
-### Run
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
+| `NEXT_PUBLIC_DEMO_MODE` | `true` = local demo with seed data, no secrets (see above) |
+| `NEXT_PUBLIC_APP_URL` | App URL (default `http://localhost:3000`) |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `AUTH_SECRET` | NextAuth secret (`npx auth secret`) |
+| `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET` | GitHub OAuth app credentials |
+| `RESEND_API_KEY` | Resend API key for auth emails |
+| `SKIP_EMAIL_VERIFICATION` | `true` to skip email verification in dev |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Rate limiting (optional; fails open) |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL` | Cloudflare R2 file uploads (Pro) |
+| `OPENAI_API_KEY` | AI features (Pro) |
+| `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID_MONTHLY`, `STRIPE_PRICE_ID_YEARLY` | Stripe subscriptions |
 
 ## Scripts
 
 | Command | Description |
 | ------- | ----------- |
-| `npm run dev` | Start dev server |
-| `npm run build` | Build for production |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `npm run test` | Run tests (single run) |
-| `npm run test:watch` | Run tests (watch mode) |
-| `npm run db:migrate` | Create and run migrations |
+| `npm run demo` | Dev server in demo mode (seed data, no secrets) |
+| `npm run dev` | Dev server (full setup) |
+| `npm run build` | Production build (`prisma generate && next build`) |
+| `npm run start` | Production server |
+| `npm run lint` | ESLint |
+| `npm run test` | Vitest (single run) |
+| `npm run db:migrate` | Create/run migrations |
 | `npm run db:seed` | Seed system item types |
-| `npm run db:studio` | Open Prisma Studio |
+| `npm run db:studio` | Prisma Studio |
 
-## Project Structure
+## Project structure
 
 ```
 src/
-├── app/
-│   ├── (auth)/          # Sign-in, register, verify, password reset
-│   ├── api/             # API routes (upload, download, stripe, auth)
-│   ├── collections/     # Collections list and detail pages
-│   ├── dashboard/       # Main dashboard
-│   ├── favorites/       # Favorites page
-│   ├── items/           # Items list by type (/items/snippets, etc.)
-│   ├── profile/         # User profile
-│   ├── settings/        # Settings (editor prefs, billing, account)
-│   └── page.tsx         # Marketing homepage
-├── actions/             # Server actions (items, collections, ai, etc.)
+├── app/            # Routes: landing, (auth), dashboard, items/[type],
+│                   # collections, favorites, profile, settings, api/
+├── actions/        # Server actions (items, collections, ai, settings…)
 ├── components/
-│   ├── ui/              # shadcn/ui components
-│   ├── items/           # Item cards, drawer, dialogs
-│   ├── collections/     # Collection cards, dialogs
-│   ├── layout/          # Sidebar, top bar, user menu
-│   ├── homepage/        # Marketing page components
-│   └── shared/          # Reusable components
+│   ├── homepage/   # Marketing page sections
+│   ├── layout/     # Sidebar, top bar, dashboard shell
+│   ├── items/      # Item cards, drawer, editors, dialogs
+│   ├── collections/# Collection cards and dialogs
+│   └── ui/         # shadcn/ui primitives
 ├── lib/
-│   ├── db/              # Prisma queries (items, collections)
-│   ├── prisma.ts        # Prisma client
-│   ├── auth.ts          # NextAuth config
-│   ├── stripe.ts        # Stripe client
-│   ├── openai.ts        # OpenAI client
-│   └── r2.ts            # Cloudflare R2 utilities
-├── hooks/               # Custom React hooks
-└── types/               # TypeScript type definitions
+│   ├── demo.ts     # Demo-mode flag + seed data (no DB needed)
+│   ├── db/         # Prisma queries (items, collections, users)
+│   ├── prisma.ts   # Prisma client
+│   └── …           # auth helpers, stripe, openai, r2, rate-limit
+└── auth.ts         # NextAuth config (+ demo-mode session bypass)
 ```
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+MIT — see [LICENSE](LICENSE).

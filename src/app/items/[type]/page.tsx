@@ -1,6 +1,5 @@
 import { redirect, notFound } from 'next/navigation';
 import { auth } from '@/auth';
-import { prisma } from '@/lib/prisma';
 import DashboardLayout from '@/components/layout/dashboard-layout';
 import ItemCard from '@/components/dashboard/item-card';
 import ImageThumbnailCard from '@/components/items/image-thumbnail-card';
@@ -9,7 +8,7 @@ import ItemsPageHeader from '@/components/items/items-page-header';
 import Pagination from '@/components/shared/pagination';
 import { getSidebarCollections } from '@/lib/db/collections';
 import { getItemsByType, getItemTypesWithCounts, VALID_ITEM_TYPES } from '@/lib/db/items';
-import { getEditorPreferences } from '@/lib/db/users';
+import { getEditorPreferences, getUserById } from '@/lib/db/users';
 import { ITEMS_PER_PAGE } from '@/lib/constants/pagination';
 
 interface ItemsPageProps {
@@ -38,10 +37,8 @@ export default async function ItemsPage({ params, searchParams }: ItemsPageProps
     redirect('/sign-in');
   }
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { id: true, name: true, email: true, image: true, isPro: true },
-  });
+  const dbUser = await getUserById(session.user.id);
+  const user = dbUser ? { ...dbUser, isPro: session.user.isPro } : null;
 
   if (!user) {
     redirect('/sign-in');

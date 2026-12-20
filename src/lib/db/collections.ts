@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { isDemoMode, demoCollections, demoSidebarCollections } from '@/lib/demo';
 
 // Maximum allowed limit for queries to prevent abuse
 const MAX_QUERY_LIMIT = 100;
@@ -122,6 +123,7 @@ export async function getRecentCollections(
   userId: string,
   limit: number = 6
 ): Promise<CollectionWithTypes[]> {
+  if (isDemoMode()) return demoCollections.slice(0, limit);
   const safeLimit = validateLimit(limit, 6);
 
   const collections = await prisma.collection.findMany({
@@ -216,6 +218,7 @@ type SidebarCollectionWithItems = Awaited<
 export async function getSidebarCollections(
   userId: string
 ): Promise<SidebarCollections> {
+  if (isDemoMode()) return demoSidebarCollections;
   // Fetch favorites and recents in parallel with proper limits
   const [favoriteCollections, recentCollections] = await Promise.all([
     prisma.collection.findMany({
@@ -301,6 +304,14 @@ export async function getAllCollections(
   page: number = 1,
   limit: number = 21
 ): Promise<PaginatedCollections> {
+  if (isDemoMode()) {
+    return {
+      collections: demoCollections.slice((page - 1) * limit, page * limit),
+      totalCount: demoCollections.length,
+      totalPages: Math.max(1, Math.ceil(demoCollections.length / limit)),
+      currentPage: page,
+    };
+  }
   const skip = (page - 1) * limit;
 
   const [collections, totalCount] = await Promise.all([
@@ -550,6 +561,11 @@ export interface FavoriteCollection {
 export async function getFavoriteCollections(
   userId: string
 ): Promise<FavoriteCollection[]> {
+  if (isDemoMode()) {
+    return demoCollections
+      .filter((c) => c.isFavorite)
+      .map((c) => ({ id: c.id, name: c.name, itemCount: c.itemCount, updatedAt: c.updatedAt }));
+  }
   const collections = await prisma.collection.findMany({
     where: {
       userId,

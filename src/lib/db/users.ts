@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { isDemoMode, demoUser } from '@/lib/demo';
 import {
   type EditorPreferences,
   mergeWithDefaults,
@@ -15,6 +16,7 @@ export interface DashboardUser {
  * Get user by ID with fields needed for dashboard layout
  */
 export async function getUserById(userId: string): Promise<DashboardUser | null> {
+  if (isDemoMode()) return demoUser;
   return prisma.user.findUnique({
     where: { id: userId },
     select: { id: true, name: true, email: true, image: true },
@@ -81,6 +83,7 @@ export async function updateEditorPreferences(
  * Get user's editor preferences
  */
 export async function getEditorPreferences(userId: string): Promise<EditorPreferences> {
+  if (isDemoMode()) return mergeWithDefaults(null);
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { editorPreferences: true },

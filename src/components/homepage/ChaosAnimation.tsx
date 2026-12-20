@@ -141,13 +141,13 @@ export default function ChaosAnimation() {
   return (
     <div
       ref={containerRef}
-      className="relative h-[280px] md:h-[280px] max-md:h-[220px] bg-[#12121a] border border-[#1e1e2e] rounded-xl overflow-hidden"
+      className="relative h-[280px] md:h-[280px] max-md:h-[220px] bg-[#141110] border border-[#292524] rounded-xl overflow-hidden"
     >
       {ICON_SVGS.map((svg, i) => (
         <div
           key={i}
           ref={(el) => { iconsRef.current[i] = el; }}
-          className="absolute text-[#8888a4] opacity-70 flex items-center justify-center"
+          className="absolute text-[#a8a29e] opacity-70 flex items-center justify-center"
           style={{ width: ICON_SIZE, height: ICON_SIZE }}
           dangerouslySetInnerHTML={{ __html: `<div class="w-[54px] h-[54px]">${svg}</div>` }}
         />

@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DevCache - Developer Knowledge Hub",
-  description: "A unified hub for developer knowledge & resources",
+  title: "DevCache — your best code, cached",
+  description: "A personal cache for code snippets, AI prompts, terminal commands, notes and links, searchable with Cmd+K.",
 };
 
 export default function RootLayout({

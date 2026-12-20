@@ -12,7 +12,7 @@ import { prisma } from '@/lib/prisma'
  * Note: Providers are defined here (not spread from authConfig) to allow
  * the Credentials provider to use bcrypt validation, which is not edge-compatible.
  */
-export const { handlers, auth, signIn, signOut } = NextAuth({
+const nextAuth = NextAuth({
   adapter: PrismaAdapter(prisma),
   session: { strategy: 'jwt' },
   pages: {
@@ -109,3 +109,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
 })
+
+export const { handlers, signIn, signOut } = nextAuth
+
+/**
+ * Session lookup. In local demo mode (NEXT_PUBLIC_DEMO_MODE=true) this
+ * returns a fixed demo user instead of reading a real session, so the
+ * dashboard renders seed data with no database or secrets configured.
+ * Never enable demo mode on a deployed instance.
+ */
+export async function auth() {
+  if (process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
+    return {
+      user: {
+        id: 'demo-user',
+        name: 'Priyansh (demo)',
+        email: 'demo@devcache.local',
+        image: null,
+        isPro: true,
+      },
+      expires: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+    }
+  }
+  return nextAuth.auth()
+}

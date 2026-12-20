@@ -54,6 +54,11 @@ export default function DashboardLayout({
     <SearchProvider>
       <TooltipProvider>
         <div className="flex h-screen flex-col">
+          {process.env.NEXT_PUBLIC_DEMO_MODE === "true" && (
+            <div className="bg-amber-500 px-4 py-1 text-center font-mono text-xs font-semibold text-black">
+              DEMO MODE — seed data, read-only, no account or database connected
+            </div>
+          )}
           <TopBar onMenuClick={() => setIsMobileSidebarOpen(true)} isPro={isPro} />
           <div className="flex flex-1 overflow-hidden">
             {/* Desktop Sidebar */}

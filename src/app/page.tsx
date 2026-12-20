@@ -8,7 +8,7 @@ import Footer from "@/components/homepage/Footer";
 
 export default function Home() {
   return (
-    <main className="bg-[#0a0a0f] text-[#e4e4ef] overflow-x-hidden">
+    <main className="bg-[#0c0a09] text-[#f5f0e8] overflow-x-hidden">
       <Navbar />
       <HeroSection />
       <FeaturesSection />
